@@ -1,24 +1,26 @@
 ---
+
 summary: "Subagent ownership, identity capacity, tab lifetime, submission safety, and startup diagnostics."
 paths:
-  - src/tools/delegation/subagents.ts
-  - src/tools/delegation/conversation-tab.ts
-  - src/tools/delegation/chatgpt-browser.ts
-  - src/tools/delegation/diagnostics.ts
-  - src/tools/delegation/store.ts
-  - src/public-config.cts
+- src/tools/delegation/subagents.ts
+- src/tools/delegation/conversation-tab.ts
+- src/tools/delegation/chatgpt-browser.ts
+- src/tools/delegation/diagnostics.ts
+- src/tools/delegation/store.ts
+- src/public-config.cts
+
 ---
 
 # Subagent Runtime
 
 Caller contract: [subagent tools](../tools/subagent.md). Caller identity: [Agent Context](../agent-context.md).
 
-| Owner | Responsibility |
-| --- | --- |
-| [subagents.ts](../../../src/tools/delegation/subagents.ts) | One `createSubagents()` instance owns agent/turn state and complete submission, collection, recovery and cleanup workflows |
-| [conversation-tab.ts](../../../src/tools/delegation/conversation-tab.ts) | Prepare new, forked or saved tabs; own readiness and intermediate-tab cleanup |
-| [chatgpt-browser.ts](../../../src/tools/delegation/chatgpt-browser.ts) | CDP/tab and composer mechanics; no agent lifecycle |
-| [store.ts](../../../src/tools/delegation/store.ts) | Durable conversation mappings; explicit persistence failure |
+| Owner                                                                    | Responsibility                                                                                                             |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| [subagents.ts](../../../src/tools/delegation/subagents.ts)               | One `createSubagents()` instance owns agent/turn state and complete submission, collection, recovery and cleanup workflows |
+| [conversation-tab.ts](../../../src/tools/delegation/conversation-tab.ts) | Prepare new, forked or saved tabs; own readiness and intermediate-tab cleanup                                              |
+| [chatgpt-browser.ts](../../../src/tools/delegation/chatgpt-browser.ts)   | CDP/tab and composer mechanics; no agent lifecycle                                                                         |
+| [store.ts](../../../src/tools/delegation/store.ts)                       | Durable conversation mappings; explicit persistence failure                                                                |
 
 ## Identity and lifetime
 

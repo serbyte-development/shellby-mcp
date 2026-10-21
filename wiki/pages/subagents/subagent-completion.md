@@ -1,10 +1,12 @@
 ---
+
 summary: "Message identity, activity versus completion, nondestructive history checks, and uncertain recovery."
 paths:
-  - src/tools/delegation/subagents.ts
-  - src/tools/delegation/response-observer.ts
-  - src/tools/delegation/turn-protocol.ts
-  - src/tools/delegation/chatgpt-browser.ts
+- src/tools/delegation/subagents.ts
+- src/tools/delegation/response-observer.ts
+- src/tools/delegation/turn-protocol.ts
+- src/tools/delegation/chatgpt-browser.ts
+
 ---
 
 # Subagent Completion
@@ -22,7 +24,6 @@ After binding, observed messages, nonempty output deltas and execution-state cha
 ## Bounded recovery
 
 [subagents.ts](../../../src/tools/delegation/subagents.ts) separates two decisions:
-
 - Three minutes without observed activity: check saved history, repeating at that interval while quiet. Keep the observer and original tab alive; missing/pending history is not failure. The check does not reset the activity clock.
 - Page/observer failure or thirty minutes without activity: detach observation and attempt bounded recovery once, if saved identity exists. Check current history, then one replacement tab if necessary. Never resend the prompt.
 

@@ -1,14 +1,16 @@
 ---
+
 summary: "Add or enable tools; startup prompt discovery, initialization, and review feedback."
 paths:
-  - src/index.ts
-  - src/mcp/server-factory.ts
-  - src/config.ts
-  - src/public-config.cts
-  - src/tools/start-here/
-  - src/agent/load-deduper.ts
-  - src/tools/review/review-tool.ts
-  - src/mcp/tool-call-tracker.ts
+- src/index.ts
+- src/mcp/server-factory.ts
+- src/config.ts
+- src/public-config.cts
+- src/tools/start-here/
+- src/agent/load-deduper.ts
+- src/tools/review/review-tool.ts
+- src/mcp/tool-call-tracker.ts
+
 ---
 
 # MCP Tool Surface

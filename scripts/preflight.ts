@@ -85,7 +85,7 @@ async function hasNgrokAuth(ngrokExecutable: string): Promise<boolean> {
   if (check.status !== 0) return false
 
   const output = `${check.stdout ?? ""}\n${check.stderr ?? ""}`
-  const match = output.match(/Valid configuration file at (.+)$/mu)
+  const match = /Valid configuration file at (.+)$/mu.exec(output)
   if (!match?.[1]) return false
 
   try {

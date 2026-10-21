@@ -1,14 +1,16 @@
 ---
+
 summary: "Routine versus hard restart, PM2 launch-context failures, shutdown, and state reset boundaries."
 paths:
-  - package.json
-  - scripts/start.ts
-  - scripts/pm2.ts
-  - scripts/chatgpt/browser.mjs
-  - scripts/chatgpt/reset-delegation-state.ts
-  - src/index.ts
-  - src/auth/reset.ts
-  - ecosystem.config.cjs
+- package.json
+- scripts/start.ts
+- scripts/pm2.ts
+- scripts/chatgpt/browser.mjs
+- scripts/chatgpt/reset-delegation-state.ts
+- src/index.ts
+- src/auth/reset.ts
+- ecosystem.config.cjs
+
 ---
 
 # Runtime Recovery
@@ -18,7 +20,6 @@ Follow the restart approval rule in [wiki/AGENTS.md](../../AGENTS.md). Configura
 ## Restart boundary
 
 [package.json](../../../package.json) routes lifecycle commands through [start.ts](../../../scripts/start.ts) and [pm2.ts](../../../scripts/pm2.ts). PM2 always uses `<state_dir>/pm2`, overriding inherited PM2 home. Use `npm run logs` and `npm run logs:clear` for this instance; plain `pm2 flush` can target a different daemon.
-
 - `npm start`: build and start/reload managed services.
 - `npm run restart`: also clear the current audit log; retain the PM2 daemon.
 - `npm run restart -- --hard`: build, kill the dedicated daemon/apps, delete saved subagent mappings and SQLite sidecars, remove the instance's PM2 runtime directory, clear audit, then start fresh. Delegation state is cleared even when subagents are disabled. Refuses when PM2 metadata identifies the caller as an MCP descendant; run from a healthy external Terminal session.

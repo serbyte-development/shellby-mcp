@@ -1,16 +1,17 @@
 ---
+
 summary: "Tool metadata design and observed ChatGPT schema-projection pitfalls."
 paths:
-  - src/mcp/tool-schema-presentation.ts
-  - src/mcp/tool-output.ts
-  - src/tools/shell/shell-contracts.ts
-  - scripts/tool-schemas.ts
+- src/mcp/tool-schema-presentation.ts
+- src/mcp/tool-output.ts
+- src/tools/shell/shell-contracts.ts
+- scripts/tool-schemas.ts
+
 ---
 
 # Tool Naming and Schema Design
 
 Name identifies. Description routes. Schema constrains. Parameter descriptions disambiguate. Results enable the next decision. Wiki explains implementation.
-
 - Prefer predictable domain/action families and concrete verbs. Preserve established public names unless changing them intentionally.
 - Descriptions usually need one or two sentences: purpose, selection conditions, and any proven collision with adjacent tools. Keep cache/layout/implementation details in wiki or source.
 - Encode mechanical constraints in schemas. Describe identity, continuation, or parameter relationships only when shape cannot convey them.

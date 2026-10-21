@@ -1,10 +1,12 @@
 ---
+
 summary: "Workspace path ownership, skill discovery, dynamic loading, and setup-copy boundaries."
 paths:
-  - src/tools/skills/
-  - src/agent/load-deduper.ts
-  - src/config.ts
-  - scripts/workspace-setup.ts
+- src/tools/skills/
+- src/agent/load-deduper.ts
+- src/config.ts
+- scripts/workspace-setup.ts
+
 ---
 
 # Workspace Tooling

@@ -1,4 +1,5 @@
 ---
+
 name: create-skill
 description: Create or revise reusable Shellby MCP skills. Use when the user asks to create a skill, add a reusable agent workflow, improve an existing skill, or package repeatable instructions for skill_list and skill_use.
 ---
@@ -72,7 +73,6 @@ description: What the skill does and concrete requests that should trigger it.
 ## Quality check
 
 Verify that:
-
 - the trigger description is concrete;
 - the instructions are concise and reusable;
 - referenced files exist;

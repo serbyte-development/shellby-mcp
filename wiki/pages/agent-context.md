@@ -1,14 +1,16 @@
 ---
+
 summary: "Caller identity, observed parent links, restored lineage, and dashboard observation/steering."
 paths:
-  - src/agent/context.ts
-  - src/agent/observer.ts
-  - src/agent/dashboard-routes.ts
-  - src/agent/tool-call-presentation.ts
-  - src/tools/start-here/start-here.ts
-  - src/tools/delegation/subagents.ts
-  - src/tools/delegation/turn-protocol.ts
-  - src/tools/delegation/store.ts
+- src/agent/context.ts
+- src/agent/observer.ts
+- src/agent/dashboard-routes.ts
+- src/agent/tool-call-presentation.ts
+- src/tools/start-here/start-here.ts
+- src/tools/delegation/subagents.ts
+- src/tools/delegation/turn-protocol.ts
+- src/tools/delegation/store.ts
+
 ---
 
 # Agent Context

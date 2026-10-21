@@ -1,7 +1,6 @@
 # Engineering judgment
 
 Implement the requested behavior with a design that future developers can understand and change easily. Evaluate the changed code together with its callers through three symptoms:
-
 - **Change amplification:** one conceptual change requires coordinated edits in multiple places.
 - **Cognitive load:** completing a task requires learning many concepts, details, exceptions, or sequencing rules.
 - **Hidden dependencies:** relevant assumptions and affected code are difficult to discover.
@@ -54,7 +53,6 @@ Do not run `git status`, `git diff --stat`, or similar final-state inspection co
 Verify changes proportionally to their scope. Prefer focused tests, type checks, or builds that exercise the changed contract. Do not run broad suites when targeted validation is sufficient. For bug fixes, add a regression test when feasible. Do not change production architecture solely to make tests easier; tests should adapt to the architecture.
 
 Before finishing, review the changed code and representative callers:
-
 - Can callers use the changed interface without learning hidden implementation details?
 - Would a plausible change to a representation or rule remain concentrated in its owner?
 - Does each added abstraction hide, enforce, or simplify enough to justify its interface?

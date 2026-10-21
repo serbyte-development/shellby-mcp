@@ -1,14 +1,16 @@
 ---
+
 summary: "Tool registration, SDK validation, final-response tracking, compact/native output, and notices."
 paths:
-  - src/mcp/server-factory.ts
-  - src/mcp/tool-registration-boundary.ts
-  - src/mcp/tool-schema-presentation.ts
-  - src/mcp/tool-output.ts
-  - src/mcp/tool-error.ts
-  - src/mcp/observed-server.ts
-  - src/mcp/tool-call-tracker.ts
-  - src/server/http-server.ts
+- src/mcp/server-factory.ts
+- src/mcp/tool-registration-boundary.ts
+- src/mcp/tool-schema-presentation.ts
+- src/mcp/tool-output.ts
+- src/mcp/tool-error.ts
+- src/mcp/observed-server.ts
+- src/mcp/tool-call-tracker.ts
+- src/server/http-server.ts
+
 ---
 
 # MCP Tool Registration Boundary

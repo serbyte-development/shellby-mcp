@@ -1,9 +1,11 @@
 ---
+
 summary: "Subagent tool boundary: start_from, agent versus turn identity, batch outcomes, and error projection."
 paths:
-  - src/tools/delegation/subagent-tools.ts
-  - src/tools/delegation/subagents.ts
-  - src/tools/delegation/subagent-error.ts
+- src/tools/delegation/subagent-tools.ts
+- src/tools/delegation/subagents.ts
+- src/tools/delegation/subagent-error.ts
+
 ---
 
 # subagent_run / subagent_result

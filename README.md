@@ -53,7 +53,6 @@ Google Chrome is optional and is used for browser-backed subagents. Computer Use
 
 > [!TIP]
 > The manual install process should be ran from Terminal.app for the best macOS permission context.
-
 1. Install ngrok, clone the repository, and install dependencies:
 
    ```bash
@@ -149,19 +148,19 @@ See [Browser ChatGPT Subagents](wiki/pages/subagents/browser-chatgpt-subagents.m
 
 ## Operations
 
-| Command                | Purpose                                                                        |
-| ---------------------- | ------------------------------------------------------------------------------ |
-| `npm start`            | Build and start or reload Shellby MCP, ngrok, and enabled supporting services. |
-| `npm run restart`      | Rebuild, clear the audit log, and reload services using the existing PM2 daemon. |
-| `npm run restart -- --hard` | Rebuild and recreate Shellby's PM2 daemon from a healthy Terminal.app session. |
-| `npm run status`       | Show PM2 process state.                                                        |
-| `npm run logs`         | Follow PM2 logs.                                                               |
-| `npm run pm2 -- <args>` | Run a PM2 command against Shellby's dedicated daemon.                          |
-| `npm run print-url`    | Print the active public `/mcp` URL.                                            |
-| `npm run stop`         | Stop the managed Shellby MCP and ngrok processes.                              |
-| `npm run auth:reset`   | Clear the bound remote ChatGPT subject after confirmation.                     |
-| `npm run reset-agents` | Forget persisted subagent conversation mappings.                               |
-| `npm run ui:phone`     | Expose only the built dashboard UI/API on LAN port `6001`; `/mcp` stays local. |
+| Command                     | Purpose                                                                          |
+| --------------------------- | -------------------------------------------------------------------------------- |
+| `npm start`                 | Build and start or reload Shellby MCP, ngrok, and enabled supporting services.   |
+| `npm run restart`           | Rebuild, clear the audit log, and reload services using the existing PM2 daemon. |
+| `npm run restart -- --hard` | Rebuild and recreate Shellby's PM2 daemon from a healthy Terminal.app session.   |
+| `npm run status`            | Show PM2 process state.                                                          |
+| `npm run logs`              | Follow PM2 logs.                                                                 |
+| `npm run pm2 -- <args>`     | Run a PM2 command against Shellby's dedicated daemon.                            |
+| `npm run print-url`         | Print the active public `/mcp` URL.                                              |
+| `npm run stop`              | Stop the managed Shellby MCP and ngrok processes.                                |
+| `npm run auth:reset`        | Clear the bound remote ChatGPT subject after confirmation.                       |
+| `npm run reset-agents`      | Forget persisted subagent conversation mappings.                                 |
+| `npm run ui:phone`          | Expose only the built dashboard UI/API on LAN port `6001`; `/mcp` stays local.   |
 
 PM2 is installed as a repository dependency. All Shellby PM2 commands use `<state_dir>/pm2` for their daemon, sockets, logs, and process state. `state_dir` defaults to `~/.shellby`. This is separate from the default `~/.pm2` daemon used by other projects; use `npm run pm2 -- <args>` for direct access to Shellby's daemon.
 
@@ -326,7 +325,6 @@ Run `npm run ui:install` once after cloning to install the dashboard dependencie
 ## Documentation
 
 The [maintainer wiki](wiki/) contains implementation and operational details:
-
 - [Project Overview](wiki/pages/project-overview.md)
 - [Architecture Map](wiki/pages/architecture-map.md)
 - [Configuration and Startup](wiki/pages/operations/configuration-and-startup.md)

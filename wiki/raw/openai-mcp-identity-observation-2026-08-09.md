@@ -1,6 +1,6 @@
 ---
-summary: "Sanitized 2026-08-09 observation of OpenAI ChatGPT MCP identity metadata and its stability across sampled conversations."
----
+
+## summary: "Sanitized 2026-08-09 observation of OpenAI ChatGPT MCP identity metadata and its stability across sampled conversations."
 
 # OpenAI ChatGPT MCP Identity Metadata, 2026-08-09
 

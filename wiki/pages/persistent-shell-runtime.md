@@ -1,24 +1,26 @@
 ---
+
 summary: "Shell process protocol, arbitration, transcript cursors, hibernation, and cleanup ownership."
 paths:
-  - src/tools/shell/
-  - src/child-process-termination.ts
-  - src/tokenizer.ts
+- src/tools/shell/
+- src/child-process-termination.ts
+- src/tokenizer.ts
+
 ---
 
 # Persistent Shell Runtime
 
 Caller semantics: [shell_run / shell_poll](./tools/shell-run.md). Source ownership:
 
-| Owner | Responsibility |
-| --- | --- |
-| [session-manager.ts](../../src/tools/shell/session-manager.ts) | Named live/cache state, lifecycle lock, leases, idle/LRU eviction |
-| [session.ts](../../src/tools/shell/session.ts) | Foreground arbitration, single-command records, retry identity, snapshots/waits |
-| [shell-process.ts](../../src/tools/shell/shell-process.ts) | Child shell, protocol parsing, cwd/env capture, generation/reset |
-| [parallel-session.ts](../../src/tools/shell/parallel-session.ts) | Batch records, grouped output, retries, settlement/cancellation |
-| [parallel-runner.ts](../../src/tools/shell/parallel-runner.ts) | Per-shell scheduling, isolated child execution, timeouts |
-| [output-capture.ts](../../src/tools/shell/output-capture.ts) | Shared UTF-8 byte budget and discarded-byte accounting for single and parallel commands |
-| [transcript.ts](../../src/tools/shell/transcript.ts) | Rolling retained text and absolute JavaScript-string cursors |
+| Owner                                                            | Responsibility                                                                          |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [session-manager.ts](../../src/tools/shell/session-manager.ts)   | Named live/cache state, lifecycle lock, leases, idle/LRU eviction                       |
+| [session.ts](../../src/tools/shell/session.ts)                   | Foreground arbitration, single-command records, retry identity, snapshots/waits         |
+| [shell-process.ts](../../src/tools/shell/shell-process.ts)       | Child shell, protocol parsing, cwd/env capture, generation/reset                        |
+| [parallel-session.ts](../../src/tools/shell/parallel-session.ts) | Batch records, grouped output, retries, settlement/cancellation                         |
+| [parallel-runner.ts](../../src/tools/shell/parallel-runner.ts)   | Per-shell scheduling, isolated child execution, timeouts                                |
+| [output-capture.ts](../../src/tools/shell/output-capture.ts)     | Shared UTF-8 byte budget and discarded-byte accounting for single and parallel commands |
+| [transcript.ts](../../src/tools/shell/transcript.ts)             | Rolling retained text and absolute JavaScript-string cursors                            |
 
 ## Process and output invariants
 

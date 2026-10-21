@@ -1,6 +1,6 @@
 ---
-summary: "Mandatory context: purpose, authority, state ownership, and engineering approach."
----
+
+## summary: "Mandatory context: purpose, authority, state ownership, and engineering approach."
 
 # Project Overview
 

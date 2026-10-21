@@ -1,10 +1,12 @@
 ---
+
 summary: "Browser acquisition versus document retention, MIME conversion, cursor identity, and fetch errors."
 paths:
-  - src/tools/web/
-  - src/tools/delegation/chatgpt-browser.ts
-  - src/tools/image/image-encoding.ts
-  - src/tokenizer.ts
+- src/tools/web/
+- src/tools/delegation/chatgpt-browser.ts
+- src/tools/image/image-encoding.ts
+- src/tokenizer.ts
+
 ---
 
 # fetch_url

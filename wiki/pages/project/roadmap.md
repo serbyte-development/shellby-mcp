@@ -1,11 +1,10 @@
 ---
-summary: "Deferred experiments and the constraints that would justify revisiting them."
----
+
+## summary: "Deferred experiments and the constraints that would justify revisiting them."
 
 # Roadmap
 
 Ideas below are uncommitted; presence here grants no implementation approval.
-
 - **Portability:** broaden beyond macOS when a concrete host need justifies platform work. Avoid speculative abstractions.
 - **Caller lineage:** revisit only after proving a shared identifier between browser calls and incoming MCP sessions. [Agent Context](../agent-context.md) records failed heuristic correlation.
 - **Shell ergonomics:** consider interruption without full reset, or a simpler one-shot call with optional persistent state. Preserve retry safety and batch support. Descriptive request IDs may provide useful task orientation; evaluate before replacing them with opaque IDs.

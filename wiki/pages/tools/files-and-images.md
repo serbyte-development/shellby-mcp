@@ -1,9 +1,11 @@
 ---
+
 summary: "Local binary transfer, ChatGPT file inputs, image encoding, and output/audit boundaries."
 paths:
-  - src/tools/file/file-tools.ts
-  - src/tools/image/
-  - src/mcp/tool-registration-boundary.ts
+- src/tools/file/file-tools.ts
+- src/tools/image/
+- src/mcp/tool-registration-boundary.ts
+
 ---
 
 # Files and Images

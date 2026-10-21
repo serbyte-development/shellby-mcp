@@ -1,7 +1,6 @@
 # Shellby MCP Wiki
 
 Repository routing for coding agents:
-
 1. Read [Project Overview](./pages/project-overview.md).
 2. Read [index.md](./index.md).
 3. Follow relevant branches to the smallest useful page, then its source links.

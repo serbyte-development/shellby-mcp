@@ -1,15 +1,17 @@
 ---
+
 summary: "Focused check commands, test ownership, build boundaries, and live validation limits."
 paths:
-  - package.json
-  - tsconfig.json
-  - tsconfig.build.json
-  - biome.json
-  - .github/workflows/ci.yml
-  - test/mcp-integration.test.ts
-  - test/integrations/helpers.ts
-  - test/live/subagent-live.test.ts
-  - scripts/tool-schemas.ts
+- package.json
+- tsconfig.json
+- tsconfig.build.json
+- biome.json
+- .github/workflows/ci.yml
+- test/mcp-integration.test.ts
+- test/integrations/helpers.ts
+- test/live/subagent-live.test.ts
+- scripts/tool-schemas.ts
+
 ---
 
 # Build and Test
@@ -22,15 +24,15 @@ Fresh checkouts need `npm ci` and config-only setup before imports of `MCP_CONFI
 
 Run focused suites with `node --import tsx --test <test-file>`. `npm test` uses recursive `tsx --test` discovery. Integration fragments under `test/integrations/` are loaded by [test/mcp-integration.test.ts](../../../test/mcp-integration.test.ts); run that entry point, optionally using `--test-name-pattern` before the filename.
 
-| Change | Test entry points under `test/` |
-| --- | --- |
-| Config/startup/isolation | `config.test.ts`, `setup-workspace.test.ts`, `start.test.ts`, `instance-isolation.test.ts`, `preflight.test.ts` |
-| Shell process/cache/batches | `shell-session.test.ts`, `shell-session-manager.test.ts`, `shell-parallel.test.ts`, `rtk.test.ts` |
-| MCP/auth/tool contracts | `mcp-integration.test.ts`; focused `mcp/` suites for call tracking, registration, schema, output |
-| Audit/identity/steering | `server/audit-log.test.ts`, `agent/context.test.ts`, `agent/observer.test.ts` |
-| Delegation | `tools/delegation/` protocol, lifecycle, capacity, and persistence suites |
-| Resource adapters | `web-fetch.test.ts`, `peekaboo.test.ts`, image/patch suites, vendor smoke tests |
-| Wiki decision-log ordering | `wiki-log.test.ts` |
+| Change                      | Test entry points under `test/`                                                                                 |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Config/startup/isolation    | `config.test.ts`, `setup-workspace.test.ts`, `start.test.ts`, `instance-isolation.test.ts`, `preflight.test.ts` |
+| Shell process/cache/batches | `shell-session.test.ts`, `shell-session-manager.test.ts`, `shell-parallel.test.ts`, `rtk.test.ts`               |
+| MCP/auth/tool contracts     | `mcp-integration.test.ts`; focused `mcp/` suites for call tracking, registration, schema, output                |
+| Audit/identity/steering     | `server/audit-log.test.ts`, `agent/context.test.ts`, `agent/observer.test.ts`                                   |
+| Delegation                  | `tools/delegation/` protocol, lifecycle, capacity, and persistence suites                                       |
+| Resource adapters           | `web-fetch.test.ts`, `peekaboo.test.ts`, image/patch suites, vendor smoke tests                                 |
+| Wiki decision-log ordering  | `wiki-log.test.ts`                                                                                              |
 
 Use `npm run typecheck` and `npm run lint` for shared TypeScript changes. `lint` runs `biome check`, including lint, formatting and enabled assists. `lint:fix` runs `biome check --write --unsafe`; review its edits. `npm run format` writes formatting only. Finish file-writing commands before checks; [package.json](../../../package.json) and [biome.json](../../../biome.json) own exact commands/rules.
 

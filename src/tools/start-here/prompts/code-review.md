@@ -12,7 +12,6 @@ Review the changes under review, not the entire pre-existing codebase. Do not mo
 ## What to flag
 
 Flag an issue only when:
-
 1. It meaningfully affects correctness, performance, security, or maintainability.
 2. It is discrete and actionable rather than a broad criticism of the codebase.
 3. Fixing it is consistent with the level of rigor used elsewhere in the repository.

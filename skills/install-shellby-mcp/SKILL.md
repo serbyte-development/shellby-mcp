@@ -1,4 +1,5 @@
 ---
+
 name: install-shellby-mcp
 description: Install and verify Shellby MCP on a Mac using terminal access only. Use when a user asks an agent to install, set up, configure, or finish a new Shellby MCP installation from this repository.
 ---
@@ -19,7 +20,6 @@ Install Shellby MCP collaboratively with the human.
 ## 1. Inspect the machine
 
 Confirm:
-
 - macOS on Apple Silicon or Intel;
 - Node.js 22.13.0 or newer;
 - `npm` and `git` are available;
@@ -89,7 +89,6 @@ npm run setup
 This prepares the workspace and builds Shellby. It checks Computer Use only when that tool group is enabled, and prepares/checks the dedicated ChatGPT Chrome profile only when clone or subagent tools are enabled.
 
 Important:
-
 - The Computer Use status shown here may reflect the installing agent's host process rather than Terminal.app. Do not treat it as proof that Terminal has the required permissions.
 - If setup launches the dedicated Chrome window, ask the human to sign into ChatGPT in that window. The installing agent does not need to interact with Chrome.
 - If Chrome is absent, browser-backed subagents remain optional and core Shellby can still be installed.
@@ -145,7 +144,6 @@ If startup reports that the MCP server did not become healthy, inspect status an
 The installing agent does not need browser control.
 
 Ask the human to:
-
 1. Enable ChatGPT Developer Mode: https://developers.openai.com/api/docs/guides/developer-mode
 2. Create a new plugin using the printed `https://.../mcp` URL. Run `npm run print-url` to get the URL.
 
@@ -183,7 +181,6 @@ Then have the human exercise one subagent request through ChatGPT if they want t
 ## Completion criteria
 
 Do not call the installation complete until:
-
 - `npm run preflight` passes;
 - `npm run setup` has completed;
 - the human has established the PM2/Shellby runtime from Terminal.app;

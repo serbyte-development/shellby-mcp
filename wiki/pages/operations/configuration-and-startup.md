@@ -1,18 +1,20 @@
 ---
+
 summary: "Config ownership, create-only setup, enabled-service composition, and concurrent installations."
 paths:
-  - src/public-config.cts
-  - src/config.ts
-  - src/index.ts
-  - scripts/setup.ts
-  - scripts/workspace-setup.ts
-  - scripts/preflight.ts
-  - scripts/start.ts
-  - scripts/pm2.ts
-  - scripts/ngrok-config.cjs
-  - scripts/print-url.ts
-  - scripts/chatgpt/browser.mjs
-  - ecosystem.config.cjs
+- src/public-config.cts
+- src/config.ts
+- src/index.ts
+- scripts/setup.ts
+- scripts/workspace-setup.ts
+- scripts/preflight.ts
+- scripts/start.ts
+- scripts/pm2.ts
+- scripts/ngrok-config.cjs
+- scripts/print-url.ts
+- scripts/chatgpt/browser.mjs
+- ecosystem.config.cjs
+
 ---
 
 # Configuration and Startup

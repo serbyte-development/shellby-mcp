@@ -99,7 +99,7 @@ export function discoverPromptModes(root = repositoryRoot): string[] {
   const localDirectory = join(root, ".shellby", "prompts")
   const names = new Set([...readPromptSlugs(bundledDirectory), ...readPromptSlugs(localDirectory)])
   names.delete(SHARED_PROMPT_NAME)
-  return [...names].sort()
+  return [...names].sort((a, b) => a.localeCompare(b))
 }
 
 export async function readStartPrompt(name: string, root = repositoryRoot): Promise<PromptSource> {

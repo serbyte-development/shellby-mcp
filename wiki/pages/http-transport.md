@@ -1,12 +1,14 @@
 ---
+
 summary: "HTTP authorization, ngrok trust boundary, protocol compatibility, and connection lifetime."
 paths:
-  - src/server/http-server.ts
-  - src/auth/
-  - src/agent/dashboard-routes.ts
-  - scripts/ui-phone.ts
-  - ngrok-traffic-policy.yml
-  - test/integrations/http-transport.ts
+- src/server/http-server.ts
+- src/auth/
+- src/agent/dashboard-routes.ts
+- scripts/ui-phone.ts
+- ngrok-traffic-policy.yml
+- test/integrations/http-transport.ts
+
 ---
 
 # HTTP Transport

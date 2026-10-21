@@ -1,12 +1,14 @@
 ---
+
 summary: "Peekaboo ownership, snapshot coordinates, background delivery, and permission debugging."
 paths:
-  - src/tools/computer/
-  - src/tools/image/image-encoding.ts
-  - src/index.ts
-  - src/config.ts
-  - vendor/peekaboo/
-  - scripts/peekaboo-permissions.mjs
+- src/tools/computer/
+- src/tools/image/image-encoding.ts
+- src/index.ts
+- src/config.ts
+- vendor/peekaboo/
+- scripts/peekaboo-permissions.mjs
+
 ---
 
 # Computer Use

@@ -1,6 +1,6 @@
 ---
-summary: "Evaluation goals and prior benchmark-fit findings; revalidate upstream choices before use."
----
+
+## summary: "Evaluation goals and prior benchmark-fit findings; revalidate upstream choices before use."
 
 # Possible Evals
 
@@ -9,7 +9,6 @@ Desired comparison: ChatGPT Web + Shellby versus Codex on identical real enginee
 ## Prior investigation
 
 These are retained research findings, not refreshed upstream claims:
-
 - **SWE-Lancer IC:** fit the one-shot protocol, but bare-macOS execution was blocked by the shared browser/network-replay grader environment. Reconstructing task source was easier than porting the verifier. A custom macOS grader would require separate equivalence validation; avoid that work unless this benchmark specifically matters. Sources to recheck: [paper](https://arxiv.org/abs/2502.12115), [evaluation repository](https://github.com/openai/frontier-evals/tree/main/project/swelancer).
 - **SWE-Together:** fit real interactive coding trajectories, but canonical interaction progressively supplies later user intent. Flattening requirements into one prompt changes the protocol and can invalidate process-sensitive grading. Revisit when multi-turn replay is practical. Sources to recheck: [paper](https://arxiv.org/abs/2606.29957), [repository](https://github.com/Togetherbench/SWE-Together).
 

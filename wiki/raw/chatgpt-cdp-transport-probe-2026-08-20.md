@@ -1,6 +1,6 @@
 ---
-summary: "Sanitized 2026-08-20 live probe of ChatGPT Web CDP turn transport, completion events, and conversation-history rate-limit behavior."
----
+
+## summary: "Sanitized 2026-08-20 live probe of ChatGPT Web CDP turn transport, completion events, and conversation-history rate-limit behavior."
 
 # ChatGPT Web CDP Transport Probe, 2026-08-20
 

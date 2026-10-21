@@ -1,12 +1,14 @@
 ---
+
 summary: "Private HTTP/WebSocket acquisition and diagnostic probes for ChatGPT transport drift."
 paths:
-  - src/tools/delegation/response-observer.ts
-  - src/tools/delegation/turn-protocol.ts
-  - scripts/chatgpt/cdp-probe.mjs
-  - scripts/chatgpt/summarize-cdp-probe.mjs
-  - test/live/scripts/startup-probe.ts
-  - src/tools/delegation/diagnostics.ts
+- src/tools/delegation/response-observer.ts
+- src/tools/delegation/turn-protocol.ts
+- scripts/chatgpt/cdp-probe.mjs
+- scripts/chatgpt/summarize-cdp-probe.mjs
+- test/live/scripts/startup-probe.ts
+- src/tools/delegation/diagnostics.ts
+
 ---
 
 # ChatGPT CDP Transport

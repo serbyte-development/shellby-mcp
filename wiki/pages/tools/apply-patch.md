@@ -1,11 +1,13 @@
 ---
+
 summary: "Vendored patch execution, partial application, conservative summaries, and native quirks."
 paths:
-  - src/tools/apply-patch/
-  - src/child-process-termination.ts
-  - vendor/apply-patch/
-  - test/apply-patch-vendor.test.ts
-  - test/integrations/apply-patch.ts
+- src/tools/apply-patch/
+- src/child-process-termination.ts
+- vendor/apply-patch/
+- test/apply-patch-vendor.test.ts
+- test/integrations/apply-patch.ts
+
 ---
 
 # apply_patch

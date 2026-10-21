@@ -1,6 +1,6 @@
 ---
-summary: "Point-in-time survey of ChatGPT, Codex, and local host capability surfaces that informed Shellby's integration architecture."
----
+
+## summary: "Point-in-time survey of ChatGPT, Codex, and local host capability surfaces that informed Shellby's integration architecture."
 
 # ChatGPT and Local Capability Survey 2026-08-01
 
@@ -13,7 +13,6 @@ No GUI action, message read, message send, recording, computer-history read, acc
 ## ChatGPT/Codex Executables
 
 Verified present:
-
 - `/Applications/ChatGPT.app/Contents/Resources/codex`
 - `/Applications/ChatGPT.app/Contents/Resources/codex_chronicle`
 - `/Applications/ChatGPT.app/Contents/Resources/codex-code-mode-host`
@@ -129,7 +128,6 @@ The first starts a configured Codex session. The second continues a conversation
 ## Codex App Server
 
 `codex app-server --help` verified:
-
 - Default stdio transport.
 - Unix socket, explicit Unix path, WebSocket, and disabled transports.
 - Capability-token and signed-bearer-token WebSocket authentication modes.
@@ -148,7 +146,6 @@ An experimental JSON Schema bundle was generated to a temporary directory and re
 ## Other Installed Application Surfaces
 
 Verified present during this survey:
-
 - Craft Agents document-tool directory at `/Applications/Craft Agents.app/Contents/Resources/app/dist/resources/bin`.
 - LM Studio CLI at `/Applications/LM Studio.app/Contents/Resources/app/.webpack/lms`.
 - Screen Studio utility directory at `/Applications/Screen Studio.app/Contents/Resources/app.asar.unpacked/bin`.

@@ -1,25 +1,27 @@
 ---
+
 summary: "Choose lifecycle, CDP or authenticated tests; reuse conversations and preserve live evidence."
 paths:
-  - package.json
-  - test/tools/delegation/subagent-lifecycle.test.ts
-  - test/tools/delegation/subagents.test.ts
-  - test/live/subagent-live.test.ts
-  - test/live/subagent-live-harness.ts
-  - test/live/subagent-live-harness.test.ts
-  - test/live/delegation-cdp.test.ts
+- package.json
+- test/tools/delegation/subagent-lifecycle.test.ts
+- test/tools/delegation/subagents.test.ts
+- test/live/subagent-live.test.ts
+- test/live/subagent-live-harness.ts
+- test/live/subagent-live-harness.test.ts
+- test/live/delegation-cdp.test.ts
+
 ---
 
 # Subagent Testing
 
 Choose evidence by failure boundary:
 
-| Question | Evidence |
-| --- | --- |
+| Question                                                            | Evidence                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | State ownership, cancellation, late completion, retention, capacity | Public API tests: [lifecycle](../../../test/tools/delegation/subagent-lifecycle.test.ts), [submission/restoration](../../../test/tools/delegation/subagents.test.ts), [capacity](../../../test/tools/delegation/delegated-agent-limit.test.ts) |
-| Request correlation and private payload decoding | [Observer](../../../test/tools/delegation/response-observer.test.ts) and [protocol](../../../test/tools/delegation/turn-protocol.test.ts) fixtures |
-| Actual CDP/tab/stream mechanics | `npm run test:cdp`: [disposable Chrome with local fixtures](../../../test/live/delegation-cdp.test.ts); no authenticated ChatGPT |
-| Current authenticated UI, transport and saved context | [Live lifecycle](../../../test/live/subagent-live.test.ts) through the MCP boundary |
+| Request correlation and private payload decoding                    | [Observer](../../../test/tools/delegation/response-observer.test.ts) and [protocol](../../../test/tools/delegation/turn-protocol.test.ts) fixtures                                                                                             |
+| Actual CDP/tab/stream mechanics                                     | `npm run test:cdp`: [disposable Chrome with local fixtures](../../../test/live/delegation-cdp.test.ts); no authenticated ChatGPT                                                                                                               |
+| Current authenticated UI, transport and saved context               | [Live lifecycle](../../../test/live/subagent-live.test.ts) through the MCP boundary                                                                                                                                                            |
 
 ## Authenticated lifecycle
 

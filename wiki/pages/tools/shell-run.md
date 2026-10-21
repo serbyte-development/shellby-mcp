@@ -1,15 +1,17 @@
 ---
+
 summary: "Shell retry identity, batch isolation, streaming/polling, output loss, and state lifetime."
 paths:
-  - src/tools/shell/shell-tools.ts
-  - src/tools/shell/shell-contracts.ts
-  - src/tools/shell/session.ts
-  - src/tools/shell/session-manager.ts
-  - src/tools/shell/parallel-session.ts
-  - src/tools/shell/parallel-runner.ts
-  - src/tools/shell/output-capture.ts
-  - src/tools/shell/rtk.ts
-  - src/mcp/tool-output.ts
+- src/tools/shell/shell-tools.ts
+- src/tools/shell/shell-contracts.ts
+- src/tools/shell/session.ts
+- src/tools/shell/session-manager.ts
+- src/tools/shell/parallel-session.ts
+- src/tools/shell/parallel-runner.ts
+- src/tools/shell/output-capture.ts
+- src/tools/shell/rtk.ts
+- src/mcp/tool-output.ts
+
 ---
 
 # shell_run / shell_poll
@@ -27,7 +29,6 @@ Batch children inherit captured cwd/exported environment, run independently unde
 ## Streaming and continuation
 
 Execution status and output pagination are independent. Run/retry/poll waits until completion, abort/reset, or yield expiry; a full output page does not shorten that wait. Yield expiry leaves work running. Single-command responses include output already flushed by the child; the parser withholds only possible protocol-marker fragments. Continue with the same shell/request IDs and returned `next_cursor`.
-
 - `next_cursor`: more output may arrive or retained output remains. Completed work can still need pagination.
 - `output_truncated` on `shell_run`: more retained output exists. `shell_poll` uses `next_cursor` without repeating this flag.
 - `dropped_output_bytes`: permanent capture loss.

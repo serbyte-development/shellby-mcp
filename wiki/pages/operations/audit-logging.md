@@ -1,12 +1,14 @@
 ---
+
 summary: "Audit correlation, retained sensitive data, model I/O token counts, and failure markers."
 paths:
-  - src/server/audit/
-  - src/server/http-server.ts
-  - src/mcp/tool-call-tracker.ts
-  - src/mcp/observed-server.ts
-  - src/time.ts
-  - src/tokenizer.ts
+- src/server/audit/
+- src/server/http-server.ts
+- src/mcp/tool-call-tracker.ts
+- src/mcp/observed-server.ts
+- src/time.ts
+- src/tokenizer.ts
+
 ---
 
 # Audit Logging
@@ -26,7 +28,6 @@ Delegation startup/submission failures additionally emit `[delegation]` JSON to 
 ## Retention and accounting
 
 [audit-format.ts](../../../src/server/audit/audit-format.ts) owns exact ceilings and per-tool whitelists:
-
 - Shell entries retain bounded original commands, shell/request identity, explicitly supplied wait/output controls, and compact execution/cursor metadata. Omitted defaults remain omitted.
 - Successful patches retain cwd/size. Failed or partial patches can retain bounded patch text and failure diagnostics.
 - Computer output retains selected target/snapshot metadata, excluding screenshots and inspection trees.
