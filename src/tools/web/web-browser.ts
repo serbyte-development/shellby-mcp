@@ -1,4 +1,4 @@
-import { type Browser, chromium, type Page } from "playwright-core"
+import { type Browser, type CDPSession, chromium, type Page } from "playwright-core"
 import { MCP_CONFIG } from "../../config.js"
 import { createBackgroundPage } from "../delegation/chatgpt-browser.js"
 import { WebOpenError } from "./web-error.js"
@@ -16,6 +16,7 @@ export async function withWebPage<T>(
   signal?.throwIfAborted()
   let browser: Browser | undefined
   let page: Page | undefined
+  let focusSession: CDPSession | undefined
   const abort = () => {
     void page?.close().catch(() => undefined)
   }
@@ -47,6 +48,9 @@ export async function withWebPage<T>(
       }
       // Use the existing profile's cookies and normal resource loading without stealing focus.
       page = await createBackgroundPage(browser, context)
+      // Some pages defer their content while Chrome reports a background tab as hidden.
+      focusSession = await context.newCDPSession(page)
+      await focusSession.send("Emulation.setFocusEmulationEnabled", { enabled: true })
     }
 
     signal?.addEventListener("abort", abort, { once: true })
@@ -54,6 +58,7 @@ export async function withWebPage<T>(
     return await read(page)
   } finally {
     signal?.removeEventListener("abort", abort)
+    await focusSession?.detach().catch(() => undefined)
     await page?.close().catch(() => undefined)
     // For connectOverCDP this disconnects our client; the shared Chrome stays running.
     await browser?.close()

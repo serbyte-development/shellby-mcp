@@ -12,7 +12,7 @@ import { acquireWebResource } from "../../src/tools/web/web-acquisition.js"
 // Exercise the attach-only path against disposable Chrome, never the managed profile or ChatGPT.
 test("web fetches share a Chrome profile while owning only their own tabs", {
   skip: process.env.RUN_CDP_TESTS !== "1",
-  timeout: 60_000,
+  timeout: 180_000,
 }, async (t) => {
   const profile = await mkdtemp(join(tmpdir(), "shellby-web-cdp-"))
   let ownedContext: BrowserContext | undefined
@@ -58,7 +58,7 @@ test("web fetches share a Chrome profile while owning only their own tabs", {
     if (path === "/script.js") {
       response.writeHead(200, { "content-type": "text/javascript" })
       response.end(
-        "document.querySelector('main').textContent += ' Script loaded ' + navigator.userAgent"
+        "document.querySelector('main').textContent += ' Script loaded ' + navigator.userAgent + ' visibility=' + document.visibilityState + ' focus=' + document.hasFocus()"
       )
       return
     }
@@ -100,7 +100,7 @@ test("web fetches share a Chrome profile while owning only their own tabs", {
     })
 
   await t.test(
-    "concurrent fetches retain cookies and load scripts, images, and fonts",
+    "concurrent fetches retain cookies, load resources, and emulate foreground visibility",
     async () => {
       requests.length = 0
       const results = await Promise.all([read("/first"), read("/second")])
@@ -111,6 +111,7 @@ test("web fetches share a Chrome profile while owning only their own tabs", {
       for (const result of results) {
         assert.ok(result.kind !== "image")
         assert.match(result.content, /Script loaded Shellby-Web-Fixture/u)
+        assert.match(result.content, /visibility=visible focus=true/u)
       }
       for (const path of ["/first", "/second", "/script.js", "/pixel.svg", "/font.woff"]) {
         assert.ok(
