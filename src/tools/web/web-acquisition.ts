@@ -1,7 +1,7 @@
 import { setTimeout as sleep } from "node:timers/promises"
 import { stripVTControlCharacters } from "node:util"
 
-import type { CDPSession, Page } from "playwright-core"
+import type { CDPSession, Frame, Page, Response } from "playwright-core"
 import { MCP_CONFIG } from "../../config.js"
 import { type EncodedMcpImage, encodeImageForMcp } from "../image/image-encoding.js"
 import { withWebPage } from "./web-browser.js"
@@ -32,10 +32,12 @@ export type AcquiredResource = AcquiredTextResource | AcquiredImageResource
 const CHARSET_PATTERN = /(?:^|;)\s*charset\s*=\s*["']?([^;"']+)/iu
 const HIDDEN_STYLE_PATTERN =
   /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)(?:\s*!important)?\s*(?:;|$)/iu
+const GOOGLE_SEARCH_FRAME_PATH = /\/(?:search|sorry\/.*)$/u
 const PDF_PAGE_LIMIT = 500
 const CONNECTION_REFUSED_PATTERN = /^page\.goto: net::ERR_CONNECTION_REFUSED\b/u
 const HEADED_JITTER_MIN_MS = 2_000
 const HEADED_JITTER_MAX_MS = 30_000
+const AD_PREVIEW_IFRAME_TIMEOUT_MS = 20_000
 
 type CapturedResourceKind = "pdf" | "image" | "text" | "unsupported"
 type MediaKind = "html" | CapturedResourceKind | "generic"
@@ -114,6 +116,20 @@ async function readWebResource(
     resourceByteLimit = MCP_CONFIG.web.resourceByteLimit,
   }: WebResourceRequest
 ): Promise<AcquiredResource> {
+  const isAdPreview = isGoogleAdsPreviewUrl(url)
+  let previewResponse: Response | undefined
+  if (isAdPreview) {
+    page.on("response", (received) => {
+      if (
+        received.request().resourceType() === "document" &&
+        received.url().startsWith("https://www.google.com/") &&
+        GOOGLE_SEARCH_FRAME_PATH.test(new URL(received.url()).pathname)
+      ) {
+        previewResponse = received
+      }
+    })
+  }
+
   const cdp = await page.context().newCDPSession(page)
   const frameTree = await cdp.send("Page.getFrameTree")
   const mainFrameId = frameTree.frameTree.frame.id
@@ -248,16 +264,18 @@ async function readWebResource(
   if (!response) throw new Error("Navigation completed without an HTTP response.")
 
   await page.waitForLoadState("domcontentloaded", { timeout: 30_000 })
-  await waitForRenderedPageToSettle(page)
+  const contentFrame = isAdPreview ? await googleAdsPreviewFrame(page) : page
+  await waitForRenderedPageToSettle(contentFrame)
 
   if (signal?.aborted) throw new WebOpenError("open_failed", "The web request was aborted.")
 
-  const finalUrl = page.url()
-  const browserTitle = await page.title()
-  const html = await page.content()
+  const finalUrl = contentFrame.url()
+  const browserTitle = await contentFrame.title()
+  const html = await contentFrame.content()
   const outputHtml = compact ? await compactRenderedHtml(html) : html
-  const status = response.status()
-  const contentType = response.headers()["content-type"]?.trim()
+  const documentResponse = previewResponse ?? response
+  const status = documentResponse.status()
+  const contentType = documentResponse.headers()["content-type"]?.trim()
 
   if (format === "html") {
     return {
@@ -277,6 +295,25 @@ async function readWebResource(
     status,
     ...(contentType ? { contentType } : {}),
   }
+}
+
+function isGoogleAdsPreviewUrl(url: string): boolean {
+  const parsed = new URL(url)
+  return parsed.hostname === "ads.google.com" && parsed.pathname === "/anon/AdPreview"
+}
+
+async function googleAdsPreviewFrame(page: Page): Promise<Frame> {
+  const iframe = page.locator('iframe[aria-label="Search preview"]')
+  await iframe.waitFor({ state: "attached", timeout: AD_PREVIEW_IFRAME_TIMEOUT_MS })
+  const frame = await (await iframe.elementHandle())?.contentFrame()
+  if (!frame) throw new WebOpenError("open_failed", "Google Ads search preview frame is missing.")
+
+  await frame.waitForURL(
+    (url) => url.hostname === "www.google.com" && GOOGLE_SEARCH_FRAME_PATH.test(url.pathname),
+    { timeout: AD_PREVIEW_IFRAME_TIMEOUT_MS }
+  )
+  await frame.waitForLoadState("domcontentloaded", { timeout: AD_PREVIEW_IFRAME_TIMEOUT_MS })
+  return frame
 }
 
 function isRedirectStatus(status: number): boolean {

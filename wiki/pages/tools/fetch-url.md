@@ -17,7 +17,7 @@ Default acquisition uses disposable headless CloakBrowser. Non-HTML interception
 
 `headless: false` requires running Chrome at the configured CDP endpoint. It reuses authenticated profile cookies and normal resource loading, with an abortable delay before acquisition. `web-browser.ts` reuses `createBackgroundPage` from [chatgpt-browser.ts](../../../src/tools/delegation/chatgpt-browser.ts) without activating the tab, then enables page-scoped CDP focus emulation so visibility-gated pages can render in the background. Each fetch owns its tab/connection; cleanup detaches focus emulation and disconnects from shared Chrome without shutting it down. If background-tab creation gains broader consumers, give it a shared browser owner rather than duplicating mechanics.
 
-HTML acquisition currently reads `page.content()` from the main frame. Child-frame documents, including cross-origin SERP preview iframes, are outside that extracted content.
+HTML acquisition normally reads the main frame. For `ads.google.com/anon/AdPreview`, it waits for the Google Search preview iframe, then returns the iframe's rendered HTML or Markdown, URL, title, and HTTP status. The requested Ads Preview URL remains valid for cursor continuation; unrelated iframes on other sites are left alone.
 
 ## Retention and errors
 
