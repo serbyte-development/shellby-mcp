@@ -4,7 +4,7 @@ import { syncBuiltinESMExports } from "node:module"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import test, { type TestContext } from "node:test"
-import { setImmediate } from "node:timers/promises"
+import { setImmediate, setTimeout } from "node:timers/promises"
 import { chromium } from "playwright-core"
 
 import { runWithAgent } from "../../../src/agent/context.js"
@@ -12,6 +12,21 @@ import { MCP_CONFIG } from "../../../src/config.js"
 import { createSubagents } from "../../../src/tools/delegation/subagents.js"
 import { browserFixture } from "../../fixtures/subagent-browser.js"
 import { getAgentResponse, sendAgentMessage } from "../../fixtures/subagents.js"
+
+// Keep a real timer for browser work that must settle independently of the mocked clock.
+const realSleep = setTimeout
+
+test("simulated timers allow real browser connection work to finish", async (t) => {
+  const { service, browser, send } = createFixture(t)
+  t.mock.method(chromium, "connectOverCDP", async () => {
+    await realSleep(25)
+    return browser.browser
+  })
+
+  const turn = await send("worker")
+  assert.equal(browser.submissions, 1)
+  assert.equal((await getAgentResponse(service, turn, 0)).status, "running")
+})
 
 test("an idle history check keeps observation alive and a later answer releases the agent", async (t) => {
   const { service, browser, send } = createFixture(t)
@@ -338,7 +353,7 @@ function createFixture(t: TestContext, parentMessageId?: string) {
   }
 }
 
-/** Let real promise/CDP callbacks run between simulated timers; no production test hooks. */
+/** Advance simulated timers while allowing real module-loader/CDP work to settle. */
 async function advance<T>(t: TestContext, pending: Promise<T>, inspect?: () => void): Promise<T> {
   let done = false
   void pending
@@ -346,12 +361,15 @@ async function advance<T>(t: TestContext, pending: Promise<T>, inspect?: () => v
       done = true
     })
     .catch(() => {})
-  for (let step = 0; step < 100; step++) {
-    if (done) break
-    await setImmediate()
-    inspect?.()
-    if (!done) t.mock.timers.tick(500)
-  }
-  assert.ok(done, "operation did not finish within simulated time")
+  // Bound real elapsed time: a fixed count of immediates can race asynchronous imports.
+  await t.waitFor(
+    async () => {
+      await setImmediate()
+      inspect?.()
+      if (!done) t.mock.timers.tick(500)
+      assert.ok(done, "operation did not finish while advancing simulated time")
+    },
+    { interval: 1, timeout: 5_000 }
+  )
   return pending
 }
