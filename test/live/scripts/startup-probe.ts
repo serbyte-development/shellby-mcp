@@ -131,7 +131,7 @@ async function runAttempt(
     await enterPrompt(page, composer, DRAFT)
     await delay(INTERACTION_DELAY_MS)
     record("inspect")
-    const pageState = await page.evaluate(readChatGptPageState)
+    const pageState = await readChatGptPageState(page)
     const result =
       pageState.composer_visible && !pageState.try_again_visible && submissions === 0
         ? "ready"
@@ -155,7 +155,7 @@ async function runAttempt(
       result: "failed",
       submissions,
       browser_errors: browserErrors,
-      page_state: await page.evaluate(readChatGptPageState).catch(() => undefined),
+      page_state: await readChatGptPageState(page).catch(() => undefined),
       error: bounded(error instanceof Error ? (error.stack ?? error.message) : String(error)),
     }
   } finally {

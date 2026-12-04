@@ -5,7 +5,7 @@ import { dirname, resolve } from "node:path"
 import process from "node:process"
 import { chromium } from "playwright-core"
 import { MCP_CONFIG } from "../../src/config.ts"
-import { readChatGptPageState } from "../../src/tools/delegation/diagnostics.ts"
+import { chatGptPageStateExpression } from "../../src/tools/delegation/diagnostics.ts"
 
 const args = parseArgs(process.argv.slice(2))
 const startedAt = Date.now()
@@ -339,7 +339,7 @@ function domProbeSource(bindingName) {
       const toolish = [...document.querySelectorAll('[data-message-author-role="tool"], [data-testid*="tool" i], [data-testid*="search" i]')];
       const latestAssistantText = (assistant.at(-1)?.textContent ?? "").trim();
       const state = {
-        ...(${readChatGptPageState.toString()})(),
+        ...${chatGptPageStateExpression},
         href: location.href,
         visibility_state: document.visibilityState,
         title: document.title,

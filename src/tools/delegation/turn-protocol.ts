@@ -37,8 +37,7 @@ export class ChatGptTurnTracker {
   private message?: NormalizedMessage
   private assistant?: NormalizedMessage
   private readonly reportedTools = new Set<string>()
-  private lastDeltaPath?: string
-  private lastDeltaOperation?: string
+  private previousDelta: { path?: string; operation?: string } = {}
   private complete = false
 
   constructor(
@@ -112,8 +111,7 @@ export class ChatGptTurnTracker {
         this.message = message
         if (message.role === "assistant") this.assistant = message
         // Deltas belong to the current message, including tools, never the previous assistant.
-        this.lastDeltaPath = undefined
-        this.lastDeltaOperation = undefined
+        this.previousDelta = {}
       }
 
       this.applyDelta(record)
@@ -148,25 +146,21 @@ export class ChatGptTurnTracker {
     this.events.onConversationId?.(conversationId)
   }
 
-  private applyDelta(delta: Record<string, unknown>): void {
+  private applyDelta(delta: Record<string, unknown>, previous = this.previousDelta): void {
     if (!this.message) return
-    const explicitOperation = stringValue(delta.o)
-    const operation = explicitOperation ? explicitOperation : this.lastDeltaOperation
-    if (operation === "patch" && Array.isArray(delta.v)) {
+    previous.operation = stringValue(delta.o) ?? previous.operation
+    previous.path = stringValue(delta.p) ?? previous.path
+    if (previous.operation === "patch" && Array.isArray(delta.v)) {
+      // A missing operation or path repeats within its sequence. Patch members
+      // have their own sequence so the next stream event can repeat "patch".
+      const previousMember: typeof previous = {}
       for (const nested of delta.v) {
         const record = asRecord(nested)
-        if (record) this.applyDelta(record)
+        if (record) this.applyDelta(record, previousMember)
       }
-      return
+    } else if (previous.path) {
+      this.applyMessageDelta(previous.operation, previous.path, delta.v)
     }
-
-    const explicitPath = stringValue(delta.p)
-    const path = explicitPath ? explicitPath : this.lastDeltaPath
-    if (explicitPath) this.lastDeltaPath = explicitPath
-    if (explicitOperation) this.lastDeltaOperation = explicitOperation
-    if (!path) return
-
-    this.applyMessageDelta(operation, path, delta.v)
   }
 
   private applyMessageDelta(operation: string | undefined, path: string, value: unknown): void {

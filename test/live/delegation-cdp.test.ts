@@ -19,7 +19,10 @@ import {
   submitComposer,
 } from "../../src/tools/delegation/chatgpt-browser.js"
 import { prepareConversationTab } from "../../src/tools/delegation/conversation-tab.js"
-import { DelegationDiagnostics } from "../../src/tools/delegation/diagnostics.js"
+import {
+  DelegationDiagnostics,
+  readChatGptPageState,
+} from "../../src/tools/delegation/diagnostics.js"
 import { observeAssistantResponse } from "../../src/tools/delegation/response-observer.js"
 import { createSubagents } from "../../src/tools/delegation/subagents.js"
 import { mcpToolResponse } from "../fixtures/chatgpt-tool-response.js"
@@ -130,6 +133,26 @@ test("delegation contracts over a real Chrome CDP connection", {
   }
 
   await t.test(
+    "prompt entry follows the composer when ChatGPT replaces its textarea",
+    async (t) => {
+      const page = await createBackgroundPage(connected, context)
+      t.after(() => page.close())
+      page.setDefaultTimeout(2_000)
+      await page.setContent('<textarea placeholder="Ask ChatGPT"></textarea>')
+      const composer = await findComposer(page)
+
+      await page.setContent(`
+      <textarea hidden placeholder="Ask ChatGPT"></textarea>
+      ${composerFixture("conversation", "document.querySelector('#submitted').textContent = prompt")}
+      <output id="submitted"></output>
+    `)
+      await enterPrompt(page, composer, "Reply after the editor loads")
+      await submitComposer(page, composer)
+      assert.equal(await page.locator("#submitted").textContent(), "Reply after the editor loads")
+    }
+  )
+
+  await t.test(
     "project composer without an ID remains supported after fixture refresh",
     async (composerTest) => {
       const page = await createBackgroundPage(connected, context)
@@ -142,6 +165,7 @@ test("delegation contracts over a real Chrome CDP connection", {
       <output id="submitted"></output>
     `)
       const composer = await findComposer(page, AbortSignal.timeout(2_000))
+      assert.ok((await readChatGptPageState(page)).composer_visible)
       await enterPrompt(page, composer, "A short working note")
       await submitComposer(page, composer)
       assert.equal(await page.locator("#submitted").textContent(), "A short working note")

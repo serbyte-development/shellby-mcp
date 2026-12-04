@@ -1,5 +1,6 @@
 import type { ConsoleMessage, Frame, Page, Request, Response } from "playwright-core"
 import type { AgentIdentity } from "../../agent/context.js"
+import { CHATGPT_COMPOSER_SELECTOR } from "./chatgpt-browser.js"
 
 const MAX_EVENTS = 20
 const SNAPSHOT_TIMEOUT_MS = 1_000
@@ -146,11 +147,11 @@ export class DelegationDiagnostics {
 }
 
 /** Serializable DOM read shared with the CDP probe; omit drafts and conversation text. */
-export function readChatGptPageState() {
+function inspectChatGptDom(composerSelector: string) {
   // Keep callbacks inline: named local functions gain tsx's __name helper, unavailable in Chrome.
   const visibleElements = [
     ...document.querySelectorAll(
-      '#prompt-textarea, [data-testid="prompt-textarea"], button, a[href*="/auth/login"], a[href*="/auth/signin"], [data-testid="modal-conversation-history-rate-limit"]'
+      `${composerSelector}, button, a[href*="/auth/login"], a[href*="/auth/signin"], [data-testid="modal-conversation-history-rate-limit"]`
     ),
   ].filter(
     (element) =>
@@ -162,9 +163,7 @@ export function readChatGptPageState() {
     (element) =>
       element.matches("button") && element.textContent?.trim().toLowerCase() === "try again"
   )
-  const composerVisible = visibleElements.some((element) =>
-    element.matches('#prompt-textarea, [data-testid="prompt-textarea"]')
-  )
+  const composerVisible = visibleElements.some((element) => element.matches(composerSelector))
   return {
     ready_state: document.readyState,
     visibility_state: document.visibilityState,
@@ -181,12 +180,18 @@ export function readChatGptPageState() {
   }
 }
 
+export const chatGptPageStateExpression = `(${inspectChatGptDom.toString()})(${JSON.stringify(CHATGPT_COMPOSER_SELECTOR)})`
+
+export function readChatGptPageState(page: Page): Promise<ReturnType<typeof inspectChatGptDom>> {
+  return page.evaluate(chatGptPageStateExpression)
+}
+
 async function pageState(page: Page): Promise<Record<string, unknown>> {
   if (page.isClosed()) return { closed: true }
   let timer: NodeJS.Timeout | undefined
   try {
     return await Promise.race([
-      page.evaluate(readChatGptPageState),
+      readChatGptPageState(page),
       new Promise<Record<string, unknown>>((resolve) => {
         timer = setTimeout(
           () => resolve({ unavailable: "snapshot timed out" }),

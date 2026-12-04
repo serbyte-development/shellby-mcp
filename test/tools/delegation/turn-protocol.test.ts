@@ -363,6 +363,29 @@ test("HTTP SSE tracker reconstructs the same final assistant response", () => {
   })
 })
 
+test("consecutive streamed patches can omit the repeated patch operation", () => {
+  const tracker = new ChatGptTurnTracker("user-1")
+  tracker.ingestSse(message("user", "connectivity check"))
+  tracker.ingestSse(message("assistant", "", { status: "in_progress", endTurn: false }))
+  const send = (delta: unknown) => tracker.ingestSse(`data: ${JSON.stringify(delta)}\n\n`)
+
+  send({
+    o: "patch",
+    v: [
+      { p: "/message/content/parts/0", o: "append", v: "SUBAGENT_OK" },
+      { p: "/message/metadata", o: "append", v: {} },
+    ],
+  })
+  send({
+    v: [
+      { p: "/message/status", o: "replace", v: "finished_successfully" },
+      { p: "/message/end_turn", o: "replace", v: true },
+    ],
+  })
+
+  assert.equal(send({ type: "message_stream_complete" })?.text, "SUBAGENT_OK")
+})
+
 for (const transport of ["http", "websocket"] as const) {
   test(`${transport} heartbeats and metadata cannot masquerade as turn activity`, () => {
     const activities: string[] = []

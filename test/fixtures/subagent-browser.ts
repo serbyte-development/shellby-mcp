@@ -133,11 +133,12 @@ export function browserFixture(
           },
           locator: (selector: string) => {
             const visible =
-              selector === "#prompt-textarea" ||
+              selector.split(", ").includes("#prompt-textarea") ||
               selector === 'button[data-testid="send-button"]' ||
               selector.startsWith("section[") ||
               selector === 'button[aria-label="More actions"]'
             const locator = {
+              visible: () => locator,
               first: () => locator,
               last: () => locator,
               locator: (nested: string) => page.locator(nested),

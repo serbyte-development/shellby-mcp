@@ -5,14 +5,14 @@ import { ChatGptDelegationError } from "./subagent-error.js"
 
 const BACKGROUND_PAGE_BIND_TIMEOUT_MS = 5_000
 const CHATGPT_OPERATION_TIMEOUT_MS = 120_000
-const COMPOSER_SELECTORS = [
+export const CHATGPT_COMPOSER_SELECTOR = [
   "#prompt-textarea",
   '[data-testid="prompt-textarea"]',
   '[contenteditable="true"][data-composer-markdown]',
   '[contenteditable="true"][aria-label*="Chat with ChatGPT" i]',
   '[contenteditable="true"][aria-label*="Ask ChatGPT" i]',
   'textarea[placeholder*="Ask ChatGPT" i]:not(.wcDTda_fallbackTextarea)',
-] as const
+].join(", ")
 
 const LATEST_FORKABLE_TURN_SELECTOR =
   'section[data-testid^="conversation-turn-"]:has([data-message-author-role="assistant"])'
@@ -52,21 +52,16 @@ export async function createBackgroundPage(
   }
 }
 
-export async function findComposer(page: Page, signal?: AbortSignal): Promise<Locator> {
-  const deadline = Date.now() + CHATGPT_OPERATION_TIMEOUT_MS
-  while (Date.now() < deadline) {
-    throwIfAborted(signal)
-    for (const selector of COMPOSER_SELECTORS) {
-      const locator = page.locator(selector).first()
-      if ((await locator.count()) > 0 && (await locator.isVisible().catch(() => false)))
-        return locator
-    }
-    await delay(200, signal)
-  }
-  throw new ChatGptDelegationError(
-    "CHATGPT_UI_CHANGED",
-    `Could not find the ChatGPT composer within ${CHATGPT_OPERATION_TIMEOUT_MS} ms.`
-  )
+export async function findComposer(
+  page: Page,
+  signal?: AbortSignal,
+  timeoutMs = CHATGPT_OPERATION_TIMEOUT_MS
+): Promise<Locator> {
+  // ChatGPT can replace the initial textarea with its Markdown editor after discovery.
+  // Keep all supported editors in the locator so each action resolves the visible one.
+  const composer = page.locator(CHATGPT_COMPOSER_SELECTOR).visible().first()
+  await waitForVisibleLocator(composer, timeoutMs, signal, "the ChatGPT composer")
+  return composer
 }
 
 export async function forkLatestConversationTurn(page: Page, signal?: AbortSignal): Promise<Page> {
@@ -124,7 +119,7 @@ export async function forkLatestConversationTurn(page: Page, signal?: AbortSigna
         // branch. Only a different conversation (including a client-side draft) is new.
         extractConversationId(branchPage.url()) !== sourceId
       ) {
-        await findComposerBefore(branchPage, deadline, signal)
+        await findComposer(branchPage, signal, deadline - Date.now())
         return branchPage
       }
       await delay(200, signal)
@@ -338,26 +333,6 @@ async function waitForVisibleLocator(
   throw new ChatGptDelegationError(
     "CHATGPT_UI_CHANGED",
     `Could not find ${description} within ${timeoutMs} ms.`
-  )
-}
-
-async function findComposerBefore(
-  page: Page,
-  deadline: number,
-  signal?: AbortSignal
-): Promise<Locator> {
-  while (Date.now() < deadline) {
-    throwIfAborted(signal)
-    for (const selector of COMPOSER_SELECTORS) {
-      const locator = page.locator(selector).first()
-      if ((await locator.count()) > 0 && (await locator.isVisible().catch(() => false)))
-        return locator
-    }
-    await delay(200, signal)
-  }
-  throw new ChatGptDelegationError(
-    "CHATGPT_UI_CHANGED",
-    "Could not find the ChatGPT composer before the branch operation timed out."
   )
 }
 

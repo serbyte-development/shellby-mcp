@@ -10,4 +10,4 @@ Use [raw/index.md](./raw/index.md) for captured evidence and [log.md](./log.md) 
 
 ## Agent Rules
 
-- Never restart this mcp server, or pm2 process without explicit approval.
+- The owner has granted standing approval for routine restarts of `shellby-mcp` on Austin’s MacBook. Obtain separate approval for a hard restart that clears saved state, for restarting the PM2 daemon or another managed process, or for restarts on other installations.
