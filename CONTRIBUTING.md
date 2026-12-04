@@ -8,6 +8,8 @@ Shellby MCP currently targets macOS on Apple Silicon or Intel and Node.js 22.13.
 
 ```bash
 npm ci
+npm run ui:install
+npm run setup -- --config-only
 npm run lint
 npm run typecheck
 npm test

@@ -18,7 +18,7 @@ paths:
 
 Backend is Node/TypeScript ESM; the shared public config emits CommonJS for PM2. [tsconfig.json](../../../tsconfig.json) checks source, tests, and TypeScript scripts; [tsconfig.build.json](../../../tsconfig.build.json) emits only `src/`. `npm run build` replaces `dist`. Exact engine/dependency versions belong to [package.json](../../../package.json).
 
-Fresh checkouts need `npm ci` and config-only setup before imports of `MCP_CONFIG`. Use disposable fixtures for config mutations. Root Biome excludes `ui/`; frontend dependencies, checks, and builds belong to the [UI wiki](../../../ui/wiki/AGENTS.md). Backend setup/build/start do not build UI.
+Fresh checkouts need `npm ci`, `npm run ui:install`, and config-only setup. Root typechecks and tests import dashboard helpers, so their UI dependencies must be installed too. Config-only setup supplies configuration for imports of `MCP_CONFIG`; use disposable fixtures for config mutations. Root Biome excludes `ui/`; frontend checks and builds belong to the [UI wiki](../../../ui/wiki/AGENTS.md). Backend setup/build/start do not build UI.
 
 ## Check selection
 
@@ -38,7 +38,7 @@ Use `npm run typecheck` and `npm run lint` for shared TypeScript changes. `lint`
 
 `npm run schemas -- <tool-name>` renders published tools through an isolated ephemeral HTTP listener; it does not restart production. `schemas:json` exposes JSON instead. [Tool Design](../tool-naming-and-schema-design.md) explains presentation. The script uses configured services/state, so do not mistake it for a wholly mocked runtime.
 
-Tests use temporary directories, local listeners, and real child shells. Some adapters use fake executables; vendored binary suites require supported macOS. [CI](../../../.github/workflows/ci.yml) runs install, config-only setup, lint, typecheck, tests, and backend build on arm64/x64 macOS.
+Tests use temporary directories, local listeners, and real child shells. Some adapters use fake executables; vendored binary suites require supported macOS. [CI](../../../.github/workflows/ci.yml) installs root and UI dependencies, then runs config-only setup, lint, typecheck, tests, and backend build on arm64/x64 macOS.
 
 ## Live boundaries
 
